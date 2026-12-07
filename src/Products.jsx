@@ -1,4 +1,5 @@
-import { FiArrowUpRight, FiBarChart2, FiChevronDown, FiCreditCard, FiMail, FiMenu, FiSmartphone, FiX } from "react-icons/fi";
+import { SiteHeader } from "./SiteHeader.jsx";
+import { FiArrowUpRight, FiBarChart2, FiCreditCard, FiMail, FiSmartphone } from "react-icons/fi";
 import { useState } from "react";
 import { openContactModal } from "./ContactModal.jsx";
 import "./products.css";
@@ -35,17 +36,13 @@ const locales = {
 
 export function Products() {
   const [locale, setLocale] = useState(() => localStorage.getItem("spanel-locale") || "cs");
-  const [localeOpen, setLocaleOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const t = locales[locale];
-  const chooseLocale = (code) => { setLocale(code); localStorage.setItem("spanel-locale", code); document.documentElement.lang = code; setLocaleOpen(false); };
-  const goHome = (target) => window.location.assign(`/#${target}`);
-  const navigate = (index) => { setMenuOpen(false); if (index === 0) window.location.assign("/projects"); else if (index === 1) window.location.assign("/graphic-design"); else if (index === 2) window.location.assign("/development"); else if (index === 3) window.location.assign("/courses"); else window.location.assign("/products"); };
+  const chooseLocale = (code) => { setLocale(code); localStorage.setItem("spanel-locale", code); document.documentElement.lang = code; };
   return <main className="products-page">
-    <header className="site-header"><button className="brand" onClick={() => goHome("top")} aria-label="Přejít na začátek">SPANEL</button><nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Hlavní navigace">{t.nav.map((label, index) => <button key={label} onClick={() => navigate(index)}>{label}</button>)}</nav><div className="header-actions"><div className="locale-switcher"><button className="locale-current" onClick={() => setLocaleOpen(!localeOpen)} aria-expanded={localeOpen} aria-label="Vybrat jazyk"><img src={`/assets/${t.flag}`} alt="" /><span>{locale.toUpperCase()}</span><FiChevronDown aria-hidden="true" /></button>{localeOpen && <div className="locale-menu" role="menu">{Object.entries(locales).map(([code, option]) => <button key={code} className={code === locale ? "selected" : ""} onClick={() => chooseLocale(code)} role="menuitem"><img src={`/assets/${option.flag}`} alt="" />{option.label}</button>)}</div>}</div><button className="contact-top" onClick={openContactModal}>{t.contact}</button></div><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Otevřít navigaci">{menuOpen ? <FiX /> : <FiMenu />}</button></header>
-    <section className="products-hero"><p>{t.eyebrow}</p><h1>{t.title}</h1><p>{t.lead}</p></section>
-    <section className="product-list">{t.products.map((product, index) => <article className={`product-feature product-feature-${index + 1}`} key={product.title}><div className="product-visual"><span>{product.number}</span><div className="product-screen"><img src={`/assets/${product.image}`} alt="" /></div></div><div className="product-copy"><p>{product.label}</p><h2>{product.title}</h2><span>{product.description}</span><ul>{product.features.map(([Icon, title, text]) => <li key={title}><Icon aria-hidden="true" /><div><h3>{title}</h3><p>{text}</p></div></li>)}</ul><a href={product.url} target="_blank" rel="noreferrer" className="button primary">{product.action}<FiArrowUpRight aria-hidden="true" /></a></div></article>)}</section>
-    <section className="products-cta"><div><p>SPANEL / PRODUCT DESIGN</p><h2>{t.why}</h2></div><div><p>{t.whyText}</p><button className="button secondary" onClick={openContactModal}>{t.cta}</button></div></section>
+    <SiteHeader locale={locale} onLocaleChange={chooseLocale} />
+    <section className="products-hero"><h1>{t.title}</h1><p>{t.lead}</p></section>
+    <section className="product-list">{t.products.map((product, index) => <article className={`product-feature product-feature-${index + 1}`} key={product.title}><div className="product-visual"><div className="product-screen"><img src={`/assets/${product.image}`} alt="" /></div></div><div className="product-copy"><h2>{product.title}</h2><span>{product.description}</span><ul>{product.features.map(([Icon, title, text]) => <li key={title}><Icon aria-hidden="true" /><div><h3>{title}</h3><p>{text}</p></div></li>)}</ul><a href={product.url} target="_blank" rel="noreferrer" className="button primary">{product.action}<FiArrowUpRight aria-hidden="true" /></a></div></article>)}</section>
+    <section className="products-cta"><div><h2>{t.why}</h2></div><div><p>{t.whyText}</p><button className="button secondary" onClick={openContactModal}>{t.cta}</button></div></section>
     <footer className="site-footer" id="contact"><div><span className="footer-brand">SPANEL</span><p>{t.footer}</p></div><div className="footer-contact"><p>{t.footerLead}</p><a href="mailto:janspanelwork@gmail.com">janspanelwork@gmail.com</a><a className="footer-phone" href="tel:+420705943493">+420 705 943 493</a></div><a className="footer-cv" href="/cv">CV</a><p className="footer-copy">© 2026 SPANEL</p></footer>
   </main>;
 }

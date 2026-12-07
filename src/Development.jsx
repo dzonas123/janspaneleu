@@ -1,4 +1,5 @@
-import { FiArrowUpRight, FiChevronDown, FiCode, FiCpu, FiMenu, FiX } from "react-icons/fi";
+import { SiteHeader } from "./SiteHeader.jsx";
+import { FiArrowUpRight, FiCode, FiCpu } from "react-icons/fi";
 import { useState } from "react";
 import { openContactModal } from "./ContactModal.jsx";
 import "./development.css";
@@ -14,16 +15,13 @@ const projectImages = ["dev-matchuji.png", "dev-primetime.png", "dev-endy.png", 
 
 export function Development() {
   const [locale, setLocale] = useState(() => localStorage.getItem("spanel-locale") || "cs");
-  const [localeOpen, setLocaleOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const t = locales[locale];
-  const chooseLocale = (code) => { setLocale(code); localStorage.setItem("spanel-locale", code); document.documentElement.lang = code; setLocaleOpen(false); };
-  const goHome = (target) => window.location.assign(`/#${target}`);
+  const chooseLocale = (code) => { setLocale(code); localStorage.setItem("spanel-locale", code); document.documentElement.lang = code; };
   return <main className="development-page">
-    <header className="site-header"><button className="brand" onClick={() => goHome("top")} aria-label="Přejít na začátek">SPANEL</button><nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Hlavní navigace">{t.nav.map((label, index) => <button key={label} onClick={() => index === 0 ? window.location.assign("/projects") : index === 1 ? window.location.assign("/graphic-design") : index === 2 ? window.location.assign("/development") : index === 3 ? window.location.assign("/courses") : window.location.assign("/products")}>{label}</button>)}</nav><div className="header-actions"><div className="locale-switcher"><button className="locale-current" onClick={() => setLocaleOpen(!localeOpen)} aria-expanded={localeOpen} aria-label="Vybrat jazyk"><img src={`/assets/${t.flag}`} alt="" /><span>{locale.toUpperCase()}</span><FiChevronDown aria-hidden="true" /></button>{localeOpen && <div className="locale-menu" role="menu">{Object.entries(locales).map(([code, option]) => <button key={code} className={code === locale ? "selected" : ""} onClick={() => chooseLocale(code)} role="menuitem"><img src={`/assets/${option.flag}`} alt="" />{option.label}</button>)}</div>}</div><button className="contact-top" onClick={openContactModal}>{t.contact}</button></div><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Otevřít navigaci">{menuOpen ? <FiX /> : <FiMenu />}</button></header>
-    <section className="development-hero"><div><p>{t.eyebrow}</p><h1>{t.title}</h1><p className="development-lead">{t.text}</p><button className="button primary" onClick={openContactModal}>{t.primary}</button></div><div className="development-orbit" aria-hidden="true"><span className="orbit-core"><FiCode /></span><span className="orbit-dot dot-one" /><span className="orbit-dot dot-two" /><span className="orbit-dot dot-three" /><FiCpu className="orbit-chip" /></div></section>
-    <section className="development-process"><p>{t.process}</p><div><span>01 / UX &amp; UI</span><span>02 / AI-assisted code</span><span>03 / Launch</span></div></section>
-    <section className="development-work"><p>SPANEL / BUILDS</p><h2>{t.work}</h2><div className="development-grid">{t.cards.map(([title, description, type], index) => { const imagePath = `/assets/${projectImages[index]}`; return <a href={urls[index]} target="_blank" rel="noreferrer" className={`development-card dev-card-${index + 1}`} key={title}><div className="dev-card-visual" style={{ "--card-image": `url(${imagePath})` }}><img src={imagePath} alt={`${title} — ukázka projektu`} /><span>{String(index + 1).padStart(2, "0")}</span></div><div className="dev-card-copy"><span>{type}</span><h3>{title}</h3><p>{description}</p><FiArrowUpRight aria-hidden="true" /></div></a>; })}</div></section>
+    <SiteHeader locale={locale} onLocaleChange={chooseLocale} />
+    <section className="development-hero"><div><h1>{t.title}</h1><p className="development-lead">{t.text}</p><button className="button primary" onClick={openContactModal}>{t.primary}</button></div><div className="editorial-art editorial-art-development" aria-hidden="true"><div className="editorial-frame editorial-frame-main"><img src="/assets/dev-matchuji.png" alt="" /></div><div className="editorial-frame editorial-frame-side"><img src="/assets/dev-wolfhunt.png" alt="" /></div></div></section>
+    <section className="development-process"><p>{t.process}</p><div><span>UX &amp; UI</span><span>AI-assisted code</span><span>Launch</span></div></section>
+    <section className="development-work"><h2>{t.work}</h2><div className="development-grid">{t.cards.map(([title, description], index) => { const imagePath = `/assets/${projectImages[index]}`; return <a href={urls[index]} target="_blank" rel="noreferrer" className={`development-card dev-card-${index + 1}`} key={title}><div className="dev-card-visual" style={{ "--card-image": `url(${imagePath})` }}><img src={imagePath} alt={`${title} — ukázka projektu`} /></div><div className="dev-card-copy"><h3>{title}</h3><p>{description}</p><FiArrowUpRight aria-hidden="true" /></div></a>; })}</div></section>
     <footer className="site-footer"><div><span className="footer-brand">SPANEL</span><p>{t.footer}</p></div><div className="footer-contact"><p>{t.lead}</p><a href="mailto:janspanelwork@gmail.com">janspanelwork@gmail.com</a><a className="footer-phone" href="tel:+420705943493">+420 705 943 493</a></div><a className="footer-cv" href="/cv">CV</a><p className="footer-copy">© 2026 SPANEL</p></footer>
   </main>;
 }

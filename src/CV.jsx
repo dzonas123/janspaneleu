@@ -1,4 +1,5 @@
-import { FiChevronDown, FiDownload, FiMenu, FiX } from "react-icons/fi";
+import { SiteHeader } from "./SiteHeader.jsx";
+import { FiDownload } from "react-icons/fi";
 import { useRef, useState } from "react";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
@@ -50,14 +51,11 @@ const skills = ["Figma", "Framer", "Webflow", "UI Design", "UX Design", "UX Proc
 
 export function CV() {
   const [locale, setLocale] = useState(() => localStorage.getItem("spanel-locale") || "cs");
-  const [localeOpen, setLocaleOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const cvRef = useRef(null);
   const t = locales[locale];
   const copy = content[locale];
-  const chooseLocale = (code) => { setLocale(code); localStorage.setItem("spanel-locale", code); document.documentElement.lang = code; setLocaleOpen(false); };
-  const goHome = (target) => window.location.assign(`/#${target}`);
+  const chooseLocale = (code) => { setLocale(code); localStorage.setItem("spanel-locale", code); document.documentElement.lang = code; };
   const downloadPdf = async () => {
     if (!cvRef.current || isDownloading) return;
     setIsDownloading(true);
@@ -83,8 +81,8 @@ export function CV() {
     }
   };
   return <main className="cv-page">
-    <header className="site-header"><button className="brand" onClick={() => goHome("top")} aria-label="Přejít na začátek">SPANEL</button><nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Hlavní navigace">{t.nav.map((label, index) => <button key={label} onClick={() => index === 0 ? window.location.assign("/projects") : index === 1 ? window.location.assign("/graphic-design") : index === 2 ? window.location.assign("/development") : index === 3 ? window.location.assign("/courses") : window.location.assign("/products")}>{label}</button>)}</nav><div className="header-actions"><div className="locale-switcher"><button className="locale-current" onClick={() => setLocaleOpen(!localeOpen)} aria-expanded={localeOpen} aria-label="Vybrat jazyk"><img src={`/assets/${t.flag}`} alt="" /><span>{locale.toUpperCase()}</span><FiChevronDown aria-hidden="true" /></button>{localeOpen && <div className="locale-menu" role="menu">{Object.entries(locales).map(([code, option]) => <button key={code} className={code === locale ? "selected" : ""} onClick={() => chooseLocale(code)} role="menuitem"><img src={`/assets/${option.flag}`} alt="" />{option.label}</button>)}</div>}</div><button className="contact-top" onClick={openContactModal}>{t.contact}</button></div><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Otevřít navigaci">{menuOpen ? <FiX /> : <FiMenu />}</button></header>
-    <article className="cv-sheet" ref={cvRef}><header className="cv-heading"><p>SPANEL / {t.cv}</p><h1>{t.title}</h1></header><div className="cv-download-row" data-html2canvas-ignore="true"><button className="cv-download" onClick={downloadPdf} disabled={isDownloading}><FiDownload aria-hidden="true" />{isDownloading ? copy.downloading : copy.download}</button></div><section className="cv-intro"><div className="cv-photo" role="img" aria-label="Jan Španěl" /><div><p className="cv-greeting">{t.greeting}</p>{copy.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></section><section className="cv-section"><h2>{copy.experience}</h2><div className="cv-experience">{copy.roles.map(([company, role, description]) => <article key={company}><h3>{company}</h3><p className="cv-role">{role}{company.startsWith("Visual") && <><br />{copy.current}</>}</p><p>{description}</p></article>)}</div></section><section className="cv-section cv-education"><h2>{copy.education}</h2><h3>{copy.school}</h3><p>{copy.schoolCopy}</p></section><section className="cv-section cv-skills"><h2>{copy.skills}</h2><div>{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></section><section className="cv-section cv-portfolio"><h2>{copy.portfolio}</h2><a href="https://janspanel.eu" target="_blank" rel="noreferrer">janspanel.eu</a></section></article>
+    <SiteHeader locale={locale} onLocaleChange={chooseLocale} />
+    <article className="cv-sheet" ref={cvRef}><header className="cv-heading"><h1>{t.title}</h1></header><div className="cv-download-row" data-html2canvas-ignore="true"><button className="cv-download" onClick={downloadPdf} disabled={isDownloading}><FiDownload aria-hidden="true" />{isDownloading ? copy.downloading : copy.download}</button></div><section className="cv-intro"><div className="cv-photo" role="img" aria-label="Jan Španěl" /><div><p className="cv-greeting">{t.greeting}</p>{copy.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></section><section className="cv-section"><h2>{copy.experience}</h2><div className="cv-experience">{copy.roles.map(([company, role, description]) => <article key={company}><h3>{company}</h3><p className="cv-role">{role}{company.startsWith("Visual") && <><br />{copy.current}</>}</p><p>{description}</p></article>)}</div></section><section className="cv-section cv-education"><h2>{copy.education}</h2><h3>{copy.school}</h3><p>{copy.schoolCopy}</p></section><section className="cv-section cv-skills"><h2>{copy.skills}</h2><div>{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></section><section className="cv-section cv-portfolio"><h2>{copy.portfolio}</h2><a href="https://janspanel.eu" target="_blank" rel="noreferrer">janspanel.eu</a></section></article>
     <footer className="site-footer"><div><span className="footer-brand">SPANEL</span><p>{copy.footer}</p></div><div className="footer-contact"><p>{copy.lead}</p><a href="mailto:janspanelwork@gmail.com">janspanelwork@gmail.com</a><a className="footer-phone" href="tel:+420705943493">+420 705 943 493</a></div><a className="footer-cv" href="/cv">{t.cv}</a><p className="footer-copy">© 2026 SPANEL</p></footer>
   </main>;
 }

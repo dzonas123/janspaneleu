@@ -1,12 +1,6 @@
-import { FiChevronDown, FiMenu, FiX } from "react-icons/fi";
+import { SiteHeader } from "./SiteHeader.jsx";
 import { useState } from "react";
 import { openContactModal } from "./ContactModal.jsx";
-
-const headerLocales = {
-  cs: { flag: "flag-cz.svg", label: "Čeština", nav: ["UI/UX Design", "Grafický Design", "Vývoj Softwaru", "Kurzy a Školení", "Produkty"], contact: "Kontaktovat" },
-  en: { flag: "flag-gb.svg", label: "English", nav: ["UI/UX Design", "Graphic Design", "Software Development", "Courses & Training", "Products"], contact: "Contact" },
-  de: { flag: "flag-de.svg", label: "Deutsch", nav: ["UI/UX Design", "Grafikdesign", "Softwareentwicklung", "Kurse & Schulungen", "Produkte"], contact: "Kontakt" },
-};
 
 const forClassMates = {
   client: "ForClassMates",
@@ -244,23 +238,14 @@ const projectTitles = {
 };
 
 export function ProjectDetail({ slug }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [localeOpen, setLocaleOpen] = useState(false);
   const [locale, setLocale] = useState(() => localStorage.getItem("spanel-locale") || "cs");
   const study = completeProjects[slug] || projectStubs[slug] || forClassMates;
   const isComplete = Boolean(completeProjects[slug]);
-  const t = headerLocales[locale];
   const copy = projectCopies[slug]?.[locale] || projectCopies[slug]?.cs || caseCopy[locale];
   const translatedTitle = isComplete ? copy.title : projectTitles[slug]?.[locale] || study.title;
-  const navigateHome = (target) => { window.location.assign(`/#${target}`); };
 
   return <main className="case-study">
-    <header className="site-header">
-      <button className="brand" onClick={() => navigateHome("top")} aria-label="Přejít na začátek">SPANEL</button>
-      <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Hlavní navigace">{t.nav.map((label, index) => <button key={label} onClick={() => index === 0 ? window.location.assign("/projects") : index === 1 ? window.location.assign("/graphic-design") : index === 2 ? window.location.assign("/development") : index === 3 ? window.location.assign("/courses") : window.location.assign("/products")}>{label}</button>)}</nav>
-      <div className="header-actions"><div className="locale-switcher"><button className="locale-current" onClick={() => setLocaleOpen(!localeOpen)} aria-expanded={localeOpen} aria-label="Vybrat jazyk"><img src={`/assets/${t.flag}`} alt="" /><span>{locale.toUpperCase()}</span><FiChevronDown aria-hidden="true" /></button>{localeOpen && <div className="locale-menu" role="menu">{Object.entries(headerLocales).map(([code, option]) => <button key={code} className={code === locale ? "selected" : ""} onClick={() => { setLocale(code); localStorage.setItem("spanel-locale", code); setLocaleOpen(false); document.documentElement.lang = code; }} role="menuitem"><img src={`/assets/${option.flag}`} alt="" />{option.label}</button>)}</div>}</div><button className="contact-top" onClick={openContactModal}>{t.contact}</button></div>
-      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Otevřít navigaci">{menuOpen ? <FiX /> : <FiMenu />}</button>
-    </header>
+    <SiteHeader locale={locale} onLocaleChange={(code) => { setLocale(code); localStorage.setItem("spanel-locale", code); document.documentElement.lang = code; }} />
     <section className="case-hero">
       <div className="case-title"><p>{study.client}</p><h1>{translatedTitle}</h1></div>
       <img src={`/assets/${study.hero}`} alt={translatedTitle} />
