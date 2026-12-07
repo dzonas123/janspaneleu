@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
-:root { color: #f9f9fa; background: #000; font-family: Poppins, Arial, sans-serif; }
+:root { color: #f9f9fa; background: #101011; font-family: Poppins, Arial, sans-serif; }
 * { box-sizing: border-box; } html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; min-height: 100vh; background: #000; color: #f9f9fa; -webkit-font-smoothing: antialiased; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: #101011; color: #f9f9fa; -webkit-font-smoothing: antialiased; }
 #root { width: 100%; max-width: 1600px; margin: 0 auto; }
 button, a { font: inherit; } button { cursor: pointer; }
 .site-header { height: 68px; border-bottom: 1px solid #444; padding: 0 max(7.65vw, 32px); display: flex; align-items: center; position: sticky; top: 0; z-index: 10; background: #000; }
