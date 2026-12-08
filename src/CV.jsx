@@ -16,8 +16,8 @@ const content = {
     experience: "Pracovní zkušenosti", education: "Vzdělání", skills: "Dovednosti", current: "leden 2025 – současnost",
     roles: [
       ["VisualBoost", "Senior Designer & Team Lead", "Vedu kreativní tým a návrh digitálních produktů pro klienty. Koordinuji UX strukturu, prototypy, finální UI a předání návrhů vývoji."],
-      ["Forecom Solutions", "Senior Designer & Team Lead · 2020–2023", "Pro klientské produkty jsem řešil uživatelský výzkum, analýzu konkurence, user flows a wireframy. Pro Forecom jsem navrhl responzivní web, rebranding a design systém s komponentami."],
       ["ForClassMates", "Senior Lead UI/UX Designer · 2023–2025", "Vedl jsem redesign webové a mobilní ed-tech platformy: navigaci, uživatelské toky, UI a spolupráci s vývojem. Po redesignu platforma vyrostla z 6 000 na 20 000+ aktivních uživatelů."],
+      ["Forecom Solutions", "Senior Designer & Team Lead · 2020–2023", "Pro klientské produkty jsem řešil uživatelský výzkum, analýzu konkurence, user flows a wireframy. Pro Forecom jsem navrhl responzivní web, rebranding a design systém s komponentami."],
       ["Honeywell", "Mid-Level UI/UX Designer · 2019–2020", "Redesign desktopové aplikace Horus pro letectví. Sjednocení dříve oddělených funkcí do přehledného rozhraní, komponenty a design systém ve spolupráci s vývojáři."],
     ],
     school: "Střední umělecká škola v Brně · Graphics & Motion Design", schoolCopy: "Vizuální komunikace, grafický a motion design, web a práce s digitálním obsahem.", portfolio: "Portfolio", download: "Stáhnout PDF", downloading: "Připravuji PDF…", footer: "UI/UX design a vývoj, který posouvá projekty dál.", lead: "Máte projekt na mysli?",
@@ -27,8 +27,8 @@ const content = {
     experience: "Work experience", education: "Education", skills: "Skills", current: "January 2025 – present",
     roles: [
       ["VisualBoost", "Senior Designer & Team Lead", "Lead a creative team and design digital products for clients. Coordinate UX structure, prototypes, final UI and developer handoff."],
-      ["Forecom Solutions", "Senior Designer & Team Lead · 2020–2023", "Worked on user research, competitive analysis, user flows and wireframes for client products. Designed Forecom's responsive website, rebrand and component-based design system."],
       ["ForClassMates", "Senior Lead UI/UX Designer · 2023–2025", "Led the redesign of a web and mobile ed-tech platform, covering navigation, user flows, UI and collaboration with developers. Active users grew from 6,000 to 20,000+ after the redesign."],
+      ["Forecom Solutions", "Senior Designer & Team Lead · 2020–2023", "Worked on user research, competitive analysis, user flows and wireframes for client products. Designed Forecom's responsive website, rebrand and component-based design system."],
       ["Honeywell", "Mid-Level UI/UX Designer · 2019–2020", "Redesigned the Horus aviation desktop app, bringing separate functions into one clear interface with reusable components and a design system in collaboration with developers."],
     ],
     school: "Secondary School of Arts, Brno · Graphics & Motion Design", schoolCopy: "Visual communication, graphic and motion design, websites and digital content.", portfolio: "Portfolio", download: "Download PDF", downloading: "Preparing PDF…", footer: "UI/UX design and development that moves projects forward.", lead: "Have a project in mind?",
@@ -37,10 +37,10 @@ const content = {
     intro: ["Ich bin UI/UX- und Product Designer aus Brünn. Ich gestalte Web-, Mobile- und Desktop-Produkte von Nutzerforschung und Problemdefinition über Informationsarchitektur, User Flows und Wireframes bis zu Prototypen, Usability-Tests und finalem UI.", "Mit Figma entwickle ich Komponenten und Designsysteme, bereite die Übergabe an die Entwicklung vor und achte auf Konsistenz und Barrierefreiheit. Kenntnisse in HTML, CSS, Datenbanken und Storybook helfen mir, umsetzbare Lösungen zu entwerfen.", "Vibe Coding und KI-Automatisierung nutze ich, um Ideen schnell zu prüfen und funktionsfähige Prototypen zu erstellen. Ich verbinde Produktziele, Nutzerbedürfnisse und technische Anforderungen."],
     experience: "Berufserfahrung", education: "Ausbildung", skills: "Kompetenzen", current: "Januar 2025 – heute",
     roles: [
-      ["VisualBoost", "Senior Designer & Team Lead", "Leitung eines Kreativteams und Gestaltung digitaler Produkte für Kunden. Koordination von UX-Struktur, Prototypen, finalem UI und Übergabe an die Entwicklung."],
-      ["Forecom Solutions", "Senior Designer & Team Lead · 2020–2023", "Nutzerforschung, Wettbewerbsanalyse, User Flows und Wireframes für Kundenprodukte. Gestaltung der responsiven Forecom-Website, des Rebrandings und eines komponentenbasierten Designsystems."],
-      ["ForClassMates", "Senior Lead UI/UX Designer · 2023–2025", "Leitung des Redesigns einer EdTech-Plattform für Web und Mobile: Navigation, User Flows, UI und Zusammenarbeit mit Entwicklern. Nach dem Redesign stieg die Zahl aktiver Nutzer von 6.000 auf über 20.000."],
-      ["Honeywell", "Mid-Level UI/UX Designer · 2019–2020", "Redesign der Horus-Desktop-Anwendung für die Luftfahrt. Zusammenführung getrennter Funktionen in einer klaren Oberfläche mit Komponenten und Designsystem in Zusammenarbeit mit Entwicklern."],
+      ["VisualBoost", "Senior Designer & Team Lead", "Leitung eines Kreativteams und digitaler Produktprojekte. UX-Struktur, Prototypen, UI und Übergabe an die Entwicklung."],
+      ["ForClassMates", "Senior Lead UI/UX Designer · 2023–2025", "Redesign einer EdTech-Plattform für Web und Mobile: Navigation, User Flows und UI. Aktive Nutzer stiegen danach von 6.000 auf über 20.000."],
+      ["Forecom Solutions", "Senior Designer & Team Lead · 2020–2023", "Nutzerforschung, Wettbewerbsanalyse, User Flows und Wireframes. Für Forecom: responsiver Webauftritt, Rebranding und komponentenbasiertes Designsystem."],
+      ["Honeywell", "Mid-Level UI/UX Designer · 2019–2020", "Horus-Desktop-App für die Luftfahrt neugestaltet: getrennte Funktionen vereint, Komponenten und Designsystem mit der Entwicklung abgestimmt."],
     ],
     school: "Kunstschule Brünn · Grafik & Motion Design", schoolCopy: "Visuelle Kommunikation, Grafik- und Motion Design, Websites und digitale Inhalte.", portfolio: "Portfolio", download: "PDF herunterladen", downloading: "PDF wird vorbereitet…", footer: "UI/UX-Design und Entwicklung, die Projekte voranbringen.", lead: "Haben Sie ein Projekt im Kopf?",
   },
@@ -70,6 +70,17 @@ export function CV() {
         onclone: (documentClone) => documentClone.body.classList.add("cv-export-capture"),
       });
       pdf.addImage(canvas.toDataURL("image/jpeg", 0.94), "JPEG", 0, 0, 210, 297, undefined, "FAST");
+      // Keep the visual export intact while giving PDF readers the same content as text.
+      const searchableText = [
+        "Jan Španěl", "Senior UI/UX Designer", "Product Designer", "Brno",
+        "janspanelwork@gmail.com", "+420 705 943 493", "janspanel.eu",
+        t.greeting, ...copy.intro, copy.experience,
+        ...copy.roles.flatMap(([company, role, description]) => [company, role, description]),
+        copy.education, copy.school, copy.schoolCopy, copy.skills, ...skills,
+      ].join("\n").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
+      pdf.setProperties({ title: `Jan Spanel - ${t.title}`, subject: "UI/UX and Product Design CV", author: "Jan Španěl", keywords: skills.join(", ") });
+      pdf.setFont("helvetica").setFontSize(8);
+      pdf.text(pdf.splitTextToSize(searchableText, 186), 12, 12, { renderingMode: "invisible", lineHeightFactor: 1.15 });
       pdf.save(`Jan-Spanel-CV-${locale.toUpperCase()}.pdf`);
     } finally {
       setIsDownloading(false);
