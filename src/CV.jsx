@@ -3,51 +3,50 @@ import { FiDownload, FiPrinter } from "react-icons/fi";
 import { useRef, useState } from "react";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
-import { openContactModal } from "./ContactModal.jsx";
 
 const locales = {
-  cs: { flag: "flag-cz.svg", label: "Čeština", nav: ["UI/UX Design", "Grafický Design", "Vývoj Softwaru", "Kurzy a Školení", "Produkty"], contact: "Kontaktovat", cv: "CV", title: "Životopis", greeting: "Dobrý den,", print: "Tisknout A4" },
-  en: { flag: "flag-gb.svg", label: "English", nav: ["UI/UX Design", "Graphic Design", "Software Development", "Courses & Training", "Products"], contact: "Contact", cv: "CV", title: "Curriculum vitae", greeting: "Hello,", print: "Print A4" },
-  de: { flag: "flag-de.svg", label: "Deutsch", nav: ["UI/UX Design", "Grafikdesign", "Softwareentwicklung", "Kurse & Schulungen", "Produkte"], contact: "Kontakt", cv: "CV", title: "Lebenslauf", greeting: "Guten Tag,", print: "A4 drucken" },
+  cs: { flag: "flag-cz.svg", label: "Čeština", nav: ["UI/UX Design", "Grafický Design", "Vývoj Softwaru", "Kurzy a Školení", "Produkty"], contact: "Kontaktovat", cv: "CV", title: "Životopis", greeting: "Profil", print: "Tisk / textové PDF" },
+  en: { flag: "flag-gb.svg", label: "English", nav: ["UI/UX Design", "Graphic Design", "Software Development", "Courses & Training", "Products"], contact: "Contact", cv: "CV", title: "Curriculum vitae", greeting: "Profile", print: "Print / text PDF" },
+  de: { flag: "flag-de.svg", label: "Deutsch", nav: ["UI/UX Design", "Grafikdesign", "Softwareentwicklung", "Kurse & Schulungen", "Produkte"], contact: "Kontakt", cv: "CV", title: "Lebenslauf", greeting: "Profil", print: "Druck / Text-PDF" },
 };
 
 const content = {
   cs: {
-    intro: ["Jmenuji se Jan, je mi 26 let a žiji v Brně. Grafice a UI/UX designu se věnuji už od svých 15–16 let a za tu dobu jsem získal zkušenosti na celé řadě různorodých projektů. V poslední době se ve volném čase věnuji také vibe codingu a baví mě propojovat design s technologiemi.", "Prošlo mi rukama několik větších projektů, na kterých jsem měl na starosti kompletní UX proces od prvotního návrhu až po finální řešení, stejně jako UI návrhy, práci s design systémem a komponentami.", "Mám zkušenosti také s brandingem a rebrandingem, návrhem webových stránek a aplikací nebo tvorbou grafických materiálů a bannerů pro marketing.", "Nyní hledám novou příležitost, kde bych mohl své dosavadní zkušenosti využít, dále se rozvíjet a pracovat na zajímavých projektech v týmu, kde budu mít prostor přinést vlastní zkušenosti a pohled na design."],
+    intro: ["Jsem UI/UX a product designer z Brna. Navrhuji webové, mobilní i desktopové produkty od uživatelského výzkumu a definice problému přes informační architekturu, user flows a wireframy až po prototypy, testování použitelnosti a finální UI.", "Ve Figmě stavím komponenty a design systémy, připravuji předání vývoji a hlídám konzistenci i přístupnost. Znalost HTML, CSS, databází a Storybooku mi pomáhá navrhovat realizovatelná řešení.", "Vibe coding a AI automatizace používám k rychlému ověřování nápadů a tvorbě funkčních prototypů. Propojuji produktové cíle, potřeby uživatelů a technické možnosti týmu."],
     experience: "Pracovní zkušenosti", education: "Vzdělání", skills: "Dovednosti", current: "leden 2025 – současnost",
     roles: [
-      ["VisualBoost", "Senior Designer & Team Lead", "Práce na návrhu komplexních projektů pro různé klienty a řízení kreativního týmu."],
-      ["Forecom Solutions", "Senior Designer & Team Lead · 2020–2023", "Posun z pozice středně pokročilého designéra na vedoucího designéra. Práce na webových stránkách, aplikacích, marketingových kampaních, vizuálních identitách a UX strategiích."],
-      ["ForClassMates", "Senior Lead UI/UX Designer · 2023–2025", "Vedení návrhu a vývoje webových i mobilních aplikací pro vzdělávací platformy. Spolupráce s vývojáři na optimalizaci uživatelského prostředí."],
-      ["HoneyWell", "Mid-Level UI/UX Designer · 2019–2020", "Práce na technicky náročných UX procesech a desktopové aplikaci Horus. Úzká spolupráce s vývojáři a manažery při implementaci designových řešení."],
+      ["VisualBoost", "Senior Designer & Team Lead", "Vedu kreativní tým a návrh digitálních produktů pro klienty. Koordinuji UX strukturu, prototypy, finální UI a předání návrhů vývoji."],
+      ["Forecom Solutions", "Senior Designer & Team Lead · 2020–2023", "Pro klientské produkty jsem řešil uživatelský výzkum, analýzu konkurence, user flows a wireframy. Pro Forecom jsem navrhl responzivní web, rebranding a design systém s komponentami."],
+      ["ForClassMates", "Senior Lead UI/UX Designer · 2023–2025", "Vedl jsem redesign webové a mobilní ed-tech platformy: navigaci, uživatelské toky, UI a spolupráci s vývojem. Po redesignu platforma vyrostla z 6 000 na 20 000+ aktivních uživatelů."],
+      ["Honeywell", "Mid-Level UI/UX Designer · 2019–2020", "Redesign desktopové aplikace Horus pro letectví. Sjednocení dříve oddělených funkcí do přehledného rozhraní, komponenty a design systém ve spolupráci s vývojáři."],
     ],
-    school: "Střední umělecká škola v Brně · Graphics & Motion Design", schoolCopy: "Široké spektrum návrhů a tvorby — od grafiky pro marketingové účely přes webové stránky, střih a záznam videa, animaci a motion design až po kresbu.", portfolio: "Portfolio", download: "Stáhnout PDF", downloading: "Připravuji PDF…", footer: "UI/UX design a vývoj, který posouvá projekty dál.", lead: "Máte projekt na mysli?",
+    school: "Střední umělecká škola v Brně · Graphics & Motion Design", schoolCopy: "Vizuální komunikace, grafický a motion design, web a práce s digitálním obsahem.", portfolio: "Portfolio", download: "Stáhnout PDF", downloading: "Připravuji PDF…", footer: "UI/UX design a vývoj, který posouvá projekty dál.", lead: "Máte projekt na mysli?",
   },
   en: {
-    intro: ["My name is Jan, I am 26 years old and live in Brno. I have worked in graphic and UI/UX design since I was 15–16, gaining experience across a wide range of diverse projects. Recently, I have also been exploring vibe coding in my free time and enjoy connecting design with technology.", "I have been responsible for several larger projects, leading the complete UX process from the first concept through to the final solution, as well as UI design, design systems and components.", "I also have experience in branding and rebranding, web and app design, and creating marketing graphics and campaign banners.", "I am now looking for a new opportunity where I can apply my experience, keep developing and work on interesting projects in a team where I can bring my own perspective to design."],
+    intro: ["I am a UI/UX and product designer based in Brno. I design web, mobile and desktop products from user research and problem definition through information architecture, user flows and wireframes to prototypes, usability testing and final UI.", "I build components and design systems in Figma, prepare developer handoff and focus on consistency and accessibility. Knowledge of HTML, CSS, databases and Storybook helps me design solutions that can be built.", "I use vibe coding and AI automation to validate ideas quickly and build functional prototypes. I connect product goals, user needs and technical constraints."],
     experience: "Work experience", education: "Education", skills: "Skills", current: "January 2025 – present",
     roles: [
-      ["VisualBoost", "Senior Designer & Team Lead", "Designing complex projects for diverse clients and leading a creative team."],
-      ["Forecom Solutions", "Senior Designer & Team Lead · 2020–2023", "Progressed from a mid-level designer to lead designer. Worked on websites, applications, marketing campaigns, visual identities and UX strategies."],
-      ["ForClassMates", "Senior Lead UI/UX Designer · 2023–2025", "Led web and mobile app design and development for education platforms. Partnered with developers to optimise the user experience."],
-      ["HoneyWell", "Mid-Level UI/UX Designer · 2019–2020", "Worked on technically demanding UX processes and the Horus desktop application, closely partnering with developers and managers."],
+      ["VisualBoost", "Senior Designer & Team Lead", "Lead a creative team and design digital products for clients. Coordinate UX structure, prototypes, final UI and developer handoff."],
+      ["Forecom Solutions", "Senior Designer & Team Lead · 2020–2023", "Worked on user research, competitive analysis, user flows and wireframes for client products. Designed Forecom's responsive website, rebrand and component-based design system."],
+      ["ForClassMates", "Senior Lead UI/UX Designer · 2023–2025", "Led the redesign of a web and mobile ed-tech platform, covering navigation, user flows, UI and collaboration with developers. Active users grew from 6,000 to 20,000+ after the redesign."],
+      ["Honeywell", "Mid-Level UI/UX Designer · 2019–2020", "Redesigned the Horus aviation desktop app, bringing separate functions into one clear interface with reusable components and a design system in collaboration with developers."],
     ],
-    school: "Secondary School of Arts, Brno · Graphics & Motion Design", schoolCopy: "A broad creative foundation — from marketing graphics and websites to video editing and recording, animation, motion design and illustration.", portfolio: "Portfolio", download: "Download PDF", downloading: "Preparing PDF…", footer: "UI/UX design and development that moves projects forward.", lead: "Have a project in mind?",
+    school: "Secondary School of Arts, Brno · Graphics & Motion Design", schoolCopy: "Visual communication, graphic and motion design, websites and digital content.", portfolio: "Portfolio", download: "Download PDF", downloading: "Preparing PDF…", footer: "UI/UX design and development that moves projects forward.", lead: "Have a project in mind?",
   },
   de: {
-    intro: ["Ich heiße Jan, bin 26 Jahre alt und lebe in Brünn. Seit meinem 15. oder 16. Lebensjahr beschäftige ich mich mit Grafik und UI/UX-Design und habe in dieser Zeit Erfahrungen in einer Vielzahl unterschiedlicher Projekte gesammelt. In meiner Freizeit beschäftige ich mich neuerdings auch mit Vibe Coding und verbinde gern Design mit Technologie.", "Ich war für mehrere größere Projekte verantwortlich und habe dabei den gesamten UX-Prozess vom ersten Entwurf bis zur finalen Lösung sowie UI-Design, Designsysteme und Komponenten betreut.", "Darüber hinaus verfüge ich über Erfahrung in Branding und Rebranding, Web- und App-Design sowie in der Gestaltung von Marketingmaterialien und Bannern.", "Jetzt suche ich eine neue Möglichkeit, meine Erfahrungen einzubringen, mich weiterzuentwickeln und mit einem Team an spannenden Projekten zu arbeiten, bei denen ich meine Perspektive auf Design einbringen kann."],
+    intro: ["Ich bin UI/UX- und Product Designer aus Brünn. Ich gestalte Web-, Mobile- und Desktop-Produkte von Nutzerforschung und Problemdefinition über Informationsarchitektur, User Flows und Wireframes bis zu Prototypen, Usability-Tests und finalem UI.", "Mit Figma entwickle ich Komponenten und Designsysteme, bereite die Übergabe an die Entwicklung vor und achte auf Konsistenz und Barrierefreiheit. Kenntnisse in HTML, CSS, Datenbanken und Storybook helfen mir, umsetzbare Lösungen zu entwerfen.", "Vibe Coding und KI-Automatisierung nutze ich, um Ideen schnell zu prüfen und funktionsfähige Prototypen zu erstellen. Ich verbinde Produktziele, Nutzerbedürfnisse und technische Anforderungen."],
     experience: "Berufserfahrung", education: "Ausbildung", skills: "Kompetenzen", current: "Januar 2025 – heute",
     roles: [
-      ["VisualBoost", "Senior Designer & Team Lead", "Gestaltung komplexer Projekte für unterschiedliche Kunden und Führung eines Kreativteams."],
-      ["Forecom Solutions", "Senior Designer & Team Lead · 2020–2023", "Vom Mid-Level-Designer zum Lead Designer entwickelt. Arbeit an Websites, Anwendungen, Marketingkampagnen, visuellen Identitäten und UX-Strategien."],
-      ["ForClassMates", "Senior Lead UI/UX Designer · 2023–2025", "Leitung von Design und Entwicklung von Web- und Mobilanwendungen für Bildungsplattformen. Zusammenarbeit mit Entwicklern zur Optimierung der User Experience."],
-      ["HoneyWell", "Mid-Level UI/UX Designer · 2019–2020", "Arbeit an technisch anspruchsvollen UX-Prozessen und der Desktop-Anwendung Horus in enger Abstimmung mit Entwicklung und Projektmanagement."],
+      ["VisualBoost", "Senior Designer & Team Lead", "Leitung eines Kreativteams und Gestaltung digitaler Produkte für Kunden. Koordination von UX-Struktur, Prototypen, finalem UI und Übergabe an die Entwicklung."],
+      ["Forecom Solutions", "Senior Designer & Team Lead · 2020–2023", "Nutzerforschung, Wettbewerbsanalyse, User Flows und Wireframes für Kundenprodukte. Gestaltung der responsiven Forecom-Website, des Rebrandings und eines komponentenbasierten Designsystems."],
+      ["ForClassMates", "Senior Lead UI/UX Designer · 2023–2025", "Leitung des Redesigns einer EdTech-Plattform für Web und Mobile: Navigation, User Flows, UI und Zusammenarbeit mit Entwicklern. Nach dem Redesign stieg die Zahl aktiver Nutzer von 6.000 auf über 20.000."],
+      ["Honeywell", "Mid-Level UI/UX Designer · 2019–2020", "Redesign der Horus-Desktop-Anwendung für die Luftfahrt. Zusammenführung getrennter Funktionen in einer klaren Oberfläche mit Komponenten und Designsystem in Zusammenarbeit mit Entwicklern."],
     ],
-    school: "Kunstschule Brünn · Grafik & Motion Design", schoolCopy: "Breites kreatives Spektrum — von Marketinggrafik und Websites über Videoschnitt, Animation und Motion Design bis zur Illustration.", portfolio: "Portfolio", download: "PDF herunterladen", downloading: "PDF wird vorbereitet…", footer: "UI/UX-Design und Entwicklung, die Projekte voranbringen.", lead: "Haben Sie ein Projekt im Kopf?",
+    school: "Kunstschule Brünn · Grafik & Motion Design", schoolCopy: "Visuelle Kommunikation, Grafik- und Motion Design, Websites und digitale Inhalte.", portfolio: "Portfolio", download: "PDF herunterladen", downloading: "PDF wird vorbereitet…", footer: "UI/UX-Design und Entwicklung, die Projekte voranbringen.", lead: "Haben Sie ein Projekt im Kopf?",
   },
 };
 
-const skills = ["Figma", "Framer", "Webflow", "UI Design", "UX Design", "UX Process", "Grafický design", "Photoshop", "After Effects", "CSS, HTML", "Vibe Coding", "Project Management", "Illustrator", "Meta Ads", "Google Ads", "Branding", "Logo Design", "Package Design"];
+const skills = ["Figma", "Product Design", "UI/UX Design", "User Research", "Usability Testing", "Information Architecture", "User Flows", "Wireframing", "Prototyping", "Design Systems", "Storybook", "Accessibility", "HTML & CSS", "Databases", "AI Automation", "Vibe Coding", "Responsive Design", "Webflow", "Framer"];
 
 export function CV() {
   const [locale, setLocale] = useState(() => localStorage.getItem("spanel-locale") || "cs");
@@ -82,10 +81,10 @@ export function CV() {
     <div className="cv-document" ref={cvRef}>
       <article className="cv-paper">
         <header className="cv-paper-top"><span className="cv-wordmark">SPANEL</span><span>{t.title}</span></header>
-        <div className="cv-cover"><div><h2>Jan Španěl</h2><p>Senior UI/UX Designer<br />&amp; Team Lead</p></div><div className="cv-portrait" role="img" aria-label="Jan Španěl" /></div>
+        <div className="cv-cover"><div><h2>Jan Španěl</h2><p>Senior UI/UX Designer<br />Product Designer</p></div><div className="cv-portrait" role="img" aria-label="Jan Španěl" /></div>
         <div className="cv-contact-line"><a href="mailto:janspanelwork@gmail.com">janspanelwork@gmail.com</a><a href="tel:+420705943493">+420 705 943 493</a><a href="https://janspanel.eu" target="_blank" rel="noreferrer">janspanel.eu</a></div>
         <div className="cv-content-grid">
-          <div className="cv-about-column"><div className="cv-intro-copy"><p className="cv-greeting">{t.greeting}</p>{copy.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div><section className="cv-detail-section cv-skills"><h3>{copy.skills}</h3><div className="cv-skill-list">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></section></div>
+          <div className="cv-about-column"><div className="cv-intro-copy"><h3 className="cv-greeting">{t.greeting}</h3>{copy.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div><section className="cv-detail-section cv-skills"><h3>{copy.skills}</h3><div className="cv-skill-list">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></section></div>
           <div className="cv-career-column"><section className="cv-detail-section"><h3>{copy.experience}</h3><div className="cv-experience">{copy.roles.map(([company, role, description]) => <article key={company}><h4>{company}</h4><p className="cv-role">{role}{company.startsWith("Visual") && <> · {copy.current}</>}</p><p>{description}</p></article>)}</div></section><section className="cv-detail-section cv-education"><h3>{copy.education}</h3><div><h4>{copy.school}</h4><p>{copy.schoolCopy}</p></div></section></div>
         </div>
         <div className="cv-paper-foot"><span>Jan Španěl</span><a href="https://janspanel.eu" target="_blank" rel="noreferrer">janspanel.eu</a></div>

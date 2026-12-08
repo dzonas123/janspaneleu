@@ -22,4 +22,6 @@ Use the same project card component and visual treatment on the homepage and the
 
 Keep the CV page and its PDF export aligned with the dark, clean portfolio design. Fit its substantive content on one readable A4 page; provide a light, ink-saving A4 print layout.
 
+For UI/UX and product-design applications, keep the CV focused on product work, user research, information architecture, user flows, wireframes, prototypes, design systems, developer collaboration, and the owner's stated knowledge of Storybook, HTML/CSS, databases, vibe coding, and AI automation. Do not invent outcomes or technical depth.
+
 For the portfolio showreel, use the existing project imagery in a dynamic motion graphics edit: kinetic typography, layered compositions, varied transitions, and controlled depth. The owner rejected a simple animated gallery and also rejected a code-rendered Remotion edit as too basic. For the next version, use a connected generative video service to create substantial AI motion from the project images. Keep the reel visually clean and free of decorative numbering.
