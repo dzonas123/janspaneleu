@@ -135,6 +135,19 @@ function PageWithContactModal({ children }) {
   return <>{children}<SiteMotion /><ContactModalHost /></>;
 }
 
+function ProjectCard({ project, locale }) {
+  return <a className="home-project" href={`/projects/${project.slug}`} aria-label={`${project.client}: ${project.title[locale]}`}>
+    <div className="home-project-body">
+      <div className="home-project-visual"><img src={`/assets/${project.image}`} alt="" loading="lazy" /></div>
+      <div className="home-project-copy">
+        <h3>{project.client.split("/").map((part, index) => <Fragment key={index}>{index > 0 && <>/<wbr /></>}{part}</Fragment>)}</h3>
+        <p>{project.title[locale]}</p>
+        <span className="home-project-underline">{homeCopy[locale].explore} <FiArrowUpRight aria-hidden="true" /></span>
+      </div>
+    </div>
+  </a>;
+}
+
 function ProjectsIndex() {
   const [locale, setLocale] = useState(() => localStorage.getItem("spanel-locale") || "cs");
 
@@ -142,7 +155,7 @@ function ProjectsIndex() {
   const selectLocale = (code) => { setLocale(code); localStorage.setItem("spanel-locale", code); document.documentElement.lang = code; };
   return <main className="projects-page">
     <SiteHeader locale={locale} onLocaleChange={selectLocale} />
-    <section className="all-projects"><h1>{projectHeadings[locale]}</h1><div className="all-projects-grid">{projects.map((project) => <button className="project-card" key={project.slug} onClick={() => window.location.assign(`/projects/${project.slug}`)}><img className="project-image" src={`/assets/${project.image}`} alt="" /><div className="project-overlay" /><div className="project-copy"><span>{project.client}</span><h3>{project.title[locale]}</h3></div></button>)}</div><section className="showcase-section"><h2>{galleryCopy[locale].title}</h2><div className="showcase-grid">{showcaseImages.map((image, index) => <button className="showcase-card" key={image} onClick={() => setSelectedShowcase(image)} aria-label={`${galleryCopy[locale].zoom} ${index + 1}`}><img src={`/assets/${image}`} alt={`${galleryCopy[locale].zoom} ${index + 1}`} /><span>{galleryCopy[locale].zoom}</span></button>)}</div></section></section>
+    <section className="all-projects"><h1>{projectHeadings[locale]}</h1><div className="home-project-list">{projects.map((project) => <ProjectCard project={project} locale={locale} key={project.slug} />)}</div><section className="showcase-section"><h2>{galleryCopy[locale].title}</h2><div className="showcase-grid">{showcaseImages.map((image, index) => <button className="showcase-card" key={image} onClick={() => setSelectedShowcase(image)} aria-label={`${galleryCopy[locale].zoom} ${index + 1}`}><img src={`/assets/${image}`} alt={`${galleryCopy[locale].zoom} ${index + 1}`} /><span>{galleryCopy[locale].zoom}</span></button>)}</div></section></section>
     {selectedShowcase && <div className="showcase-lightbox" role="dialog" aria-modal="true" aria-label="Zvětšená ukázka práce" onClick={() => setSelectedShowcase(null)}><button className="showcase-close" onClick={() => setSelectedShowcase(null)} aria-label="Zavřít náhled"><FiX aria-hidden="true" /></button><div className="showcase-lightbox-inner" onClick={(event) => event.stopPropagation()}><img src={`/assets/${selectedShowcase}`} alt="Zvětšená ukázka práce" /></div></div>}
     <footer className="site-footer" id="contact"><div><span className="footer-brand">SPANEL</span><p>UI/UX design a vývoj, který posouvá projekty dál.</p></div><div className="footer-contact"><p>Máte projekt na mysli?</p><a href="mailto:janspanelwork@gmail.com">janspanelwork@gmail.com</a><a className="footer-phone" href="tel:+420705943493">+420 705 943 493</a></div><a className="footer-cv" href="/cv">CV</a><p className="footer-copy">© 2026 SPANEL</p></footer>
   </main>;
@@ -223,7 +236,7 @@ export function App() {
 
     <section className="home-work" id="projects" aria-labelledby="home-work-title">
       <div className="home-section-head"><h2 id="home-work-title">{home.workTitle}</h2><p>{home.workIntro}</p></div>
-      <div className="home-project-list">{projects.map((project) => <a className="home-project" href={`/projects/${project.slug}`} key={project.slug} aria-label={`${project.client}: ${project.title[locale]}`}><div className="home-project-body"><div className="home-project-visual"><img src={`/assets/${project.image}`} alt="" loading="lazy" /></div><div className="home-project-copy"><h3>{project.client.split("/").map((part, index) => <Fragment key={index}>{index > 0 && <>/<wbr /></>}{part}</Fragment>)}</h3><p>{project.title[locale]}</p><span className="home-project-underline">{home.explore} <FiArrowUpRight aria-hidden="true" /></span></div></div></a>)}</div>
+      <div className="home-project-list">{projects.map((project) => <ProjectCard project={project} locale={locale} key={project.slug} />)}</div>
       <a className="home-all-work" href="/projects">{home.allWork}<FiArrowUpRight aria-hidden="true" /></a>
     </section>
 

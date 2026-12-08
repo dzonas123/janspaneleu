@@ -212,6 +212,7 @@ export function SiteMotion() {
     const subpageMotion = gsap.matchMedia();
     if (subpage) {
       subpageMotion.add("(prefers-reduced-motion: no-preference)", () => {
+        const cardCleanups = [];
         const hero = subpage.querySelector(".development-hero, .courses-hero, .graphic-hero, .products-hero, .all-projects, .case-hero, .cv-sheet");
         const title = hero?.querySelector("h1");
         const lead = hero?.querySelector(".development-lead, .courses-lead, .graphic-hero-copy > p, .products-hero > p, .case-title > p");
@@ -219,16 +220,35 @@ export function SiteMotion() {
         if (title) gsap.fromTo(title, { autoAlpha: 0, y: 58, clipPath: "inset(0 0 100% 0)" }, { autoAlpha: 1, y: 0, clipPath: "inset(0 0 0% 0)", duration: 1.15, ease: "power3.out" });
         if (lead) gsap.fromTo(lead, { autoAlpha: 0, y: 25 }, { autoAlpha: 1, y: 0, duration: .9, delay: .22, ease: "power3.out" });
         if (frames?.length) gsap.fromTo(frames, { autoAlpha: 0, y: 65, scale: .91 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.2, stagger: .13, delay: .2, ease: "power3.out" });
+        subpage.querySelectorAll(".home-project").forEach((card) => {
+          const visual = card.querySelector(".home-project-visual");
+          const copy = card.querySelectorAll(".home-project-copy > *");
+          gsap.fromTo(card, { autoAlpha: 0, y: 70, scale: .965 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.05, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 86%", once: true } });
+          if (visual) gsap.fromTo(visual, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.3, ease: "power4.inOut", scrollTrigger: { trigger: card, start: "top 84%", once: true } });
+          if (copy.length) gsap.fromTo(copy, { autoAlpha: 0, x: 34 }, { autoAlpha: 1, x: 0, duration: .85, stagger: .09, delay: .22, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 84%", once: true } });
+          const moveSpot = (event) => {
+            const bounds = card.getBoundingClientRect();
+            card.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
+            card.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+          };
+          card.addEventListener("pointermove", moveSpot, { passive: true });
+          cardCleanups.push(() => { card.removeEventListener("pointermove", moveSpot); card.style.removeProperty("--spot-x"); card.style.removeProperty("--spot-y"); });
+        });
         gsap.utils.toArray(".product-visual, .showcase-preview", subpage).forEach((visual) => {
           gsap.fromTo(visual, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.25, ease: "power3.inOut", scrollTrigger: { trigger: visual, start: "top 84%", once: true } });
         });
         gsap.utils.toArray(".graphic-steps article, .product-feature, .development-process, .products-cta", subpage).forEach((element) => {
           gsap.fromTo(element, { autoAlpha: 0, y: 38 }, { autoAlpha: 1, y: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 88%", once: true } });
         });
+        return () => cardCleanups.forEach((cleanup) => cleanup());
       }, subpage);
       subpageMotion.add("(min-width: 961px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.utils.toArray(".editorial-frame img", subpage).forEach((visual, index) => {
           gsap.fromTo(visual, { yPercent: index ? -5 : 5, scale: 1.08 }, { yPercent: index ? 5 : -5, scale: 1.08, ease: "none", scrollTrigger: { trigger: visual.closest(".editorial-art"), start: "top bottom", end: "bottom top", scrub: 1 } });
+        });
+        gsap.utils.toArray(".home-project", subpage).forEach((card) => {
+          const image = card.querySelector(".home-project-visual img");
+          if (image) gsap.fromTo(image, { y: -18 }, { y: 18, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: 1 } });
         });
       }, subpage);
     }

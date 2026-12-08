@@ -32,8 +32,10 @@
 .development-hero .button:hover,.graphic-hero button:hover,.product-copy .button:hover,.products-cta .button:hover{background:#fff;transform:translateY(-3px)}
 
 /* Work and image gallery. */
+.projects-page{--home-panel:#1d1d1f}
 .all-projects{width:min(calc(100% - 48px),1240px);padding:94px 0 120px}
 .all-projects h1{margin-bottom:52px;font-size:clamp(54px,6vw,88px);font-weight:400;line-height:1.03;letter-spacing:-.07em}
+.projects-page .home-project-list{font-family:Arial,Helvetica,sans-serif}
 .all-projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .all-projects-grid .project-card{height:clamp(350px,38vw,505px);border:1px solid #333;border-radius:18px;background:#1a1a1c}
 .all-projects-grid .project-image{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
