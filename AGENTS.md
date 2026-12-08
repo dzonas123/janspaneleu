@@ -14,9 +14,13 @@ Latest feedback: remove small editorial labels and decorative numbering througho
 
 Latest motion feedback: remove the "Explore work" control from the hero and make scroll animation more expressive using GSAP while keeping the clean visual direction. Use image reveals, staggered typography, and restrained depth effects; keep reduced-motion support.
 
+On homepage entry, move the real hero title and portrait from a centered opening pose into their final positions. Pair the loading line with a smoothly eased counter from 1 to 100 and morph the portrait into a circle. Keep the transition short and skippable.
+
 All inner pages should share the same quiet dark palette, oversized light typography, pill navigation, rounded work imagery, and restrained GSAP movement. Preserve the existing substantive content, real project imagery, course information, and printable CV. Avoid decorative numbering, tiny eyebrow labels, fake interface illustrations, and colored glow effects on inner pages as well.
 
 Keep the homepage navigation identical on every inner page, including its three links, language selector, mobile menu, and magnetic hover effect. Inner-page links should return to the corresponding homepage section.
+
+On desktop, collapse the shared navigation after scrolling and expand it on hover or keyboard activation. Show the menu toggle only in the collapsed state and the scroll progress as a ring on the right. Use a straight arrangement of real project previews in the hero, with a round portrait beside the name.
 
 Use the same project card component and visual treatment on the homepage and the projects index, including its responsive layout and motion.
 

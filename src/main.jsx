@@ -5,6 +5,7 @@ import "./styles.css";
 import "./home-editorial.css";
 import "./subpages-editorial.css";
 import "./cv.css";
+import "./portfolio-header.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>

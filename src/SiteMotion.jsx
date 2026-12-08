@@ -46,12 +46,6 @@ export function SiteMotion() {
     if (home) {
       homeMotion.add("(prefers-reduced-motion: no-preference)", () => {
         const cleanups = [];
-        gsap.timeline({ defaults: { ease: "power3.out" } })
-          .fromTo(".home-title-word", { autoAlpha: 0, yPercent: 90, rotate: 4 }, { autoAlpha: 1, yPercent: 0, rotate: 0, duration: 1.05, stagger: 0.1 }, 0)
-          .fromTo(".home-intro-lead", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.9 }, 0.3)
-          .fromTo(".studio-screen, .studio-portrait", { autoAlpha: 0, y: 65, scale: 0.88 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.25, stagger: 0.12 }, 0.33)
-          .fromTo(".home-partner-strip", { autoAlpha: 0, y: 25 }, { autoAlpha: 1, y: 0, duration: 0.85 }, 1.0);
-
         const ticker = home.querySelector(".home-ticker-track");
         if (ticker) {
           const loop = gsap.to(ticker, { xPercent: -50, duration: 28, repeat: -1, ease: "none" });
@@ -125,7 +119,7 @@ export function SiteMotion() {
           scrollTrigger: { trigger: ".home-contact", start: "top 78%", once: true },
         });
 
-        const navButtons = [...home.querySelectorAll(".main-nav button")];
+        const navButtons = [...home.querySelectorAll(".portfolio-nav-links button")];
         ["projects", "why", "contact"].forEach((id, index) => {
           const section = home.querySelector(`#${id}`);
           if (!section) return;
@@ -148,8 +142,7 @@ export function SiteMotion() {
     if (home) {
       desktopMotion.add("(min-width: 961px) and (prefers-reduced-motion: no-preference)", () => {
         const cleanups = [];
-        gsap.to(".home-studio", { y: 84, scale: 0.94, autoAlpha: 0.42, ease: "none", scrollTrigger: { trigger: ".home-intro", start: "top top", end: "bottom top", scrub: 1 } });
-        gsap.to(".home-intro-copy", { y: -35, autoAlpha: 0.28, ease: "none", scrollTrigger: { trigger: ".home-intro", start: "top top", end: "65% top", scrub: 1 } });
+        gsap.to(".home-hero-work", { y: -26, ease: "none", scrollTrigger: { trigger: ".home-intro", start: "top top", end: "bottom top", scrub: 0.65 } });
         gsap.utils.toArray(".home-project", home).forEach((card) => {
           const image = card.querySelector(".home-project-visual img");
           if (image) gsap.fromTo(image, { y: -18 }, { y: 18, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: 1 } });
@@ -168,28 +161,6 @@ export function SiteMotion() {
           card.addEventListener("pointerleave", reset);
           cleanups.push(() => { card.removeEventListener("pointermove", move); card.removeEventListener("pointerleave", reset); });
         });
-
-      const studio = home.querySelector(".home-studio");
-      const layers = [[".studio-screen-left", -12], [".studio-screen-center", 9], [".studio-screen-right", 12], [".studio-portrait", -17]]
-        .map(([selector, distance]) => [studio?.querySelector(selector), distance]);
-      const movers = layers.map(([layer, distance]) => layer && {
-        distance,
-        x: gsap.quickTo(layer, "x", { duration: 0.55, ease: "power3.out" }),
-        y: gsap.quickTo(layer, "y", { duration: 0.55, ease: "power3.out" }),
-      });
-      const moveStudio = (event) => {
-        const bounds = studio.getBoundingClientRect();
-        const x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
-        const y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
-        movers.forEach((move) => { if (move) { move.x(x * move.distance); move.y(y * Math.abs(move.distance) * 0.6); } });
-      };
-      const resetStudio = () => movers.forEach((move) => { if (move) { move.x(0); move.y(0); } });
-      studio?.addEventListener("pointermove", moveStudio, { passive: true });
-      studio?.addEventListener("pointerleave", resetStudio);
-      cleanups.push(() => {
-        studio?.removeEventListener("pointermove", moveStudio);
-        studio?.removeEventListener("pointerleave", resetStudio);
-      });
 
       home.querySelectorAll(".home-contact-main button").forEach((button) => {
         const x = gsap.quickTo(button, "x", { duration: 0.45, ease: "power3.out" });

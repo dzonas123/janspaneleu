@@ -10,6 +10,7 @@ import { GraphicDesign } from "./GraphicDesign.jsx";
 import { Products } from "./Products.jsx";
 import { ContactModalHost, openContactModal } from "./ContactModal.jsx";
 import { SiteMotion } from "./SiteMotion.jsx";
+import { HomeEntry } from "./HomeEntry.jsx";
 import "./project-carousel.css";
 
 const partners = [["asset-04.png", "Forecom"], ["asset-06.png", "Lignufy"], ["asset-07.png", "ForClassmates"], ["partner-hexagon-energy.png", "Hexagon Energy"], ["partner-logo-blank.png", "Partner"], ["partner-realyx.png", "Realyx"], ["partner-honeywell.png", "Honeywell"], ["partner-raynet.png", "Raynet"]];
@@ -38,7 +39,7 @@ const galleryCopy = {
 const homeCopy = {
   cs: {
     role: "UI/UX DESIGNÉR · GRAFIK · VÝVOJÁŘ", location: "BRNO / ČESKÁ REPUBLIKA",
-    headline: "Jan Španěl", lead: "Navrhuji a vyvíjím digitální produkty, ve kterých se lidé rychle vyznají.", navWork: "Práce", navAbout: "O mně", navContact: "Kontakt", projectLabel: "VYBRANÝ PROJEKT",
+    headline: "Jan Španěl", lead: "Propojuji produktový design s vývojem. Od prvních wireframů až po funkční weby a aplikace.", navWork: "Práce", navAbout: "O mně", navContact: "Kontakt", projectLabel: "VYBRANÝ PROJEKT",
     explore: "Prohlédnout práci", scroll: "SCROLLUJTE DÁL", workKicker: "01 / VYBRANÉ PROJEKTY", workTitle: "Vybrané projekty.",
     workIntro: "Každý projekt má jiný cíl. Tady je několik způsobů, jak jsme se k němu dostali.", allWork: "Všechny projekty",
     aboutKicker: "02 / O MNĚ", aboutTitle: "Návrh nekončí obrázkem.", aboutText: "Dobrý návrh musí obstát i mimo prezentaci. Proto propojuji vizuální práci, použitelnost a vývoj — od prvního konceptu až po spuštění.",
@@ -54,7 +55,7 @@ const homeCopy = {
   },
   en: {
     role: "UI/UX DESIGNER · GRAPHIC DESIGNER · DEVELOPER", location: "BRNO / CZECH REPUBLIC",
-    headline: "Jan Španěl", lead: "I design and build digital products people can actually navigate.", navWork: "Work", navAbout: "About", navContact: "Contact", projectLabel: "SELECTED PROJECT",
+    headline: "Jan Španěl", lead: "I bring product design and development together, from early wireframes to working websites and apps.", navWork: "Work", navAbout: "About", navContact: "Contact", projectLabel: "SELECTED PROJECT",
     explore: "Explore my work", scroll: "SCROLL TO EXPLORE", workKicker: "01 / SELECTED WORK", workTitle: "Selected projects.",
     workIntro: "Every project has a different goal. Here are a few ways we got there.", allWork: "All projects",
     aboutKicker: "02 / ABOUT ME", aboutTitle: "The design goes beyond a mockup.", aboutText: "A good design has to work beyond the presentation. I connect visuals, usability and development — from the first concept to launch.",
@@ -70,7 +71,7 @@ const homeCopy = {
   },
   de: {
     role: "UI/UX-DESIGNER · GRAFIKDESIGNER · ENTWICKLER", location: "BRÜNN / TSCHECHIEN",
-    headline: "Jan Španěl", lead: "Ich gestalte und entwickle digitale Produkte, in denen sich Menschen schnell zurechtfinden.", navWork: "Arbeiten", navAbout: "Über mich", navContact: "Kontakt", projectLabel: "AUSGEWÄHLTES PROJEKT",
+    headline: "Jan Španěl", lead: "Ich verbinde Produktdesign und Entwicklung, vom ersten Wireframe bis zur fertigen Website oder App.", navWork: "Arbeiten", navAbout: "Über mich", navContact: "Kontakt", projectLabel: "AUSGEWÄHLTES PROJEKT",
     explore: "Arbeiten ansehen", scroll: "WEITER SCROLLEN", workKicker: "01 / AUSGEWÄHLTE PROJEKTE", workTitle: "Ausgewählte Projekte.",
     workIntro: "Jedes Projekt hat ein anderes Ziel. Hier sind einige Wege dorthin.", allWork: "Alle Projekte",
     aboutKicker: "02 / ÜBER MICH", aboutTitle: "Design endet nicht beim Entwurf.", aboutText: "Gutes Design muss auch außerhalb einer Präsentation funktionieren. Ich verbinde Gestaltung, Nutzbarkeit und Entwicklung — vom ersten Konzept bis zum Launch.",
@@ -223,13 +224,20 @@ export function App() {
   return <PageWithContactModal><main className="home-v2">
     <SiteHeader locale={locale} onLocaleChange={chooseLocale} home />
     <section className="home-intro" id="top" aria-labelledby="home-title">
-      <div className="home-intro-copy"><h1 id="home-title">{home.headline.split(" ").map((word, index) => <span className="home-title-word" key={word}>{word}{index === 0 ? "\u00a0" : ""}</span>)}</h1><p className="home-intro-lead">{home.lead}</p></div>
-      <div className="home-studio" aria-hidden="true">
-        <div className="studio-screen studio-screen-left"><img src={`/assets/${projects[0].image}`} alt="" /></div>
-        <div className="studio-screen studio-screen-center"><img src={`/assets/${projects[1].image}`} alt="" /></div>
-        <div className="studio-screen studio-screen-right"><img src={`/assets/${projects[2].image}`} alt="" /></div>
-        <div className="studio-portrait"><img src="/assets/asset-03.png" alt="" /></div>
-        <div className="studio-base" />
+      <div className="home-intro-copy">
+        <div className="home-intro-heading">
+          <h1 id="home-title">{home.headline.split(" ").map((word, index) => <span className="home-title-word" key={word}>{word}{index === 0 ? "\u00a0" : ""}</span>)}</h1>
+          <img className="home-intro-portrait" src="/assets/jan-spanel-portrait.jpg" alt="" width="84" height="84" fetchPriority="high" />
+        </div>
+        <p className="home-intro-lead">{home.lead}</p>
+      </div>
+      <div className="home-hero-work">
+        {projects.slice(0, 3).map((project) => (
+          <a className="home-hero-project" key={project.slug} href={`/projects/${project.slug}`} aria-label={project.client}>
+            <img src={`/assets/${project.image}`} alt="" decoding="async" />
+            <span className="home-hero-arrow"><FiArrowUpRight aria-hidden="true" /></span>
+          </a>
+        ))}
       </div>
       <div className="home-partner-strip" aria-label={t.partners}><div className="home-ticker-window"><div className="home-ticker-track">{[0, 1].map((set) => <div className="home-ticker-set" key={set} aria-hidden={set === 1}>{partners.filter(([, name]) => name !== "Partner").map(([asset, name]) => <img src={`/assets/${asset}`} alt={set === 0 ? name : ""} key={`${name}-${set}`} />)}</div>)}</div></div></div>
     </section>
@@ -250,5 +258,6 @@ export function App() {
     <section className="home-gallery" aria-labelledby="home-gallery-title"><div className="home-gallery-heading"><h2 id="home-gallery-title">{home.galleryTitle}</h2><div className="home-gallery-controls"><button onClick={() => scrollGallery(-1)} disabled={galleryIndex === 0} aria-label="Předchozí ukázka"><FiArrowLeft aria-hidden="true" /></button><button onClick={() => scrollGallery(1)} disabled={galleryIndex === showcaseImages.length - 1} aria-label="Další ukázka"><FiArrowRight aria-hidden="true" /></button></div></div><div className="home-gallery-viewport"><div className="home-gallery-track" id="home-gallery">{showcaseImages.map((image, index) => <button className="home-gallery-card" key={image} onClick={() => setSelectedShowcase(image)} aria-label={`${gallery.zoom} ${index + 1}`}><img src={`/assets/${image}`} alt="" loading="lazy" /></button>)}</div></div></section>
     {selectedShowcase && <div className="showcase-lightbox" role="dialog" aria-modal="true" aria-label={gallery.dialog} onClick={() => setSelectedShowcase(null)}><button className="showcase-close" onClick={() => setSelectedShowcase(null)} aria-label={gallery.close}><FiX aria-hidden="true" /></button><div className="showcase-lightbox-inner" onClick={(event) => event.stopPropagation()}><img src={`/assets/${selectedShowcase}`} alt={gallery.dialog} /></div></div>}
     <footer className="home-contact" id="contact"><div className="home-contact-main"><h2>{home.contactTitle.split(" ").map((word, index) => <span className="home-contact-word" key={`${word}-${index}`}>{word}&nbsp;</span>)}</h2><div className="home-contact-cta"><p>{home.contactText}</p><button onClick={openContactModal}>{home.contactAction}<FiArrowUpRight aria-hidden="true" /></button></div></div><div className="home-contact-bottom"><a href="mailto:janspanelwork@gmail.com">janspanelwork@gmail.com</a><a href="tel:+420705943493">+420 705 943 493</a><a href="/cv">CV</a><span>© 2026 SPANEL</span><button onClick={() => goTo("top")}>{home.backTop} <FiArrowUp aria-hidden="true" /></button></div></footer>
+    <HomeEntry />
   </main></PageWithContactModal>;
 }
