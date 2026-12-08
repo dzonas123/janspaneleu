@@ -20,4 +20,6 @@ Keep the homepage navigation identical on every inner page, including its three 
 
 Use the same project card component and visual treatment on the homepage and the projects index, including its responsive layout and motion.
 
+Keep the CV page and its PDF export aligned with the dark, clean portfolio design. Export at a readable A4 size across separate pages, with the same content and visual hierarchy as the web version.
+
 For the portfolio showreel, use the existing project imagery in a dynamic motion graphics edit: kinetic typography, layered compositions, varied transitions, and controlled depth. The owner rejected a simple animated gallery and also rejected a code-rendered Remotion edit as too basic. For the next version, use a connected generative video service to create substantial AI motion from the project images. Keep the reel visually clean and free of decorative numbering.

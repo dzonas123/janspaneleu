@@ -61,20 +61,20 @@ export function CV() {
     setIsDownloading(true);
     try {
       await document.fonts?.ready;
-      const canvas = await html2canvas(cvRef.current, {
-        backgroundColor: "#f6f6f4",
-        scale: 2,
-        useCORS: true,
-        logging: false,
-        ignoreElements: (element) => element.dataset.html2canvasIgnore === "true",
-      });
       const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
-      const pageWidth = 210;
-      const pageHeight = 297;
-      const scale = Math.min(pageWidth / canvas.width, pageHeight / canvas.height);
-      const width = canvas.width * scale;
-      const height = canvas.height * scale;
-      pdf.addImage(canvas.toDataURL("image/jpeg", 0.96), "JPEG", (pageWidth - width) / 2, (pageHeight - height) / 2, width, height, undefined, "FAST");
+      const pages = cvRef.current.querySelectorAll(".cv-paper");
+      for (const [index, page] of pages.entries()) {
+        const canvas = await html2canvas(page, {
+          backgroundColor: "#1c1c1e",
+          scale: 2,
+          windowWidth: 1100,
+          useCORS: true,
+          logging: false,
+          onclone: (documentClone) => documentClone.body.classList.add("cv-export-capture"),
+        });
+        if (index) pdf.addPage();
+        pdf.addImage(canvas.toDataURL("image/jpeg", 0.94), "JPEG", 0, 0, 210, 297, undefined, "FAST");
+      }
       pdf.save(`Jan-Spanel-CV-${locale.toUpperCase()}.pdf`);
     } finally {
       setIsDownloading(false);
@@ -82,7 +82,23 @@ export function CV() {
   };
   return <main className="cv-page">
     <SiteHeader locale={locale} onLocaleChange={chooseLocale} />
-    <article className="cv-sheet" ref={cvRef}><header className="cv-heading"><h1>{t.title}</h1></header><div className="cv-download-row" data-html2canvas-ignore="true"><button className="cv-download" onClick={downloadPdf} disabled={isDownloading}><FiDownload aria-hidden="true" />{isDownloading ? copy.downloading : copy.download}</button></div><section className="cv-intro"><div className="cv-photo" role="img" aria-label="Jan Španěl" /><div><p className="cv-greeting">{t.greeting}</p>{copy.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></section><section className="cv-section"><h2>{copy.experience}</h2><div className="cv-experience">{copy.roles.map(([company, role, description]) => <article key={company}><h3>{company}</h3><p className="cv-role">{role}{company.startsWith("Visual") && <><br />{copy.current}</>}</p><p>{description}</p></article>)}</div></section><section className="cv-section cv-education"><h2>{copy.education}</h2><h3>{copy.school}</h3><p>{copy.schoolCopy}</p></section><section className="cv-section cv-skills"><h2>{copy.skills}</h2><div>{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></section><section className="cv-section cv-portfolio"><h2>{copy.portfolio}</h2><a href="https://janspanel.eu" target="_blank" rel="noreferrer">janspanel.eu</a></section></article>
+    <div className="cv-toolbar"><h1>{t.title}</h1><button className="cv-download" onClick={downloadPdf} disabled={isDownloading}><FiDownload aria-hidden="true" />{isDownloading ? copy.downloading : copy.download}</button></div>
+    <div className="cv-document" ref={cvRef}>
+      <article className="cv-paper cv-paper-intro">
+        <header className="cv-paper-top"><span className="cv-wordmark">SPANEL</span><span>{t.title}</span></header>
+        <div className="cv-cover"><div><h2>Jan Španěl</h2><p>Senior UI/UX Designer<br />&amp; Team Lead</p></div><div className="cv-portrait" role="img" aria-label="Jan Španěl" /></div>
+        <div className="cv-contact-line"><a href="mailto:janspanelwork@gmail.com">janspanelwork@gmail.com</a><a href="tel:+420705943493">+420 705 943 493</a><a href="https://janspanel.eu" target="_blank" rel="noreferrer">janspanel.eu</a></div>
+        <div className="cv-intro-copy"><p className="cv-greeting">{t.greeting}</p>{copy.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+        <div className="cv-paper-foot"><span>Jan Španěl</span><span>janspanel.eu</span></div>
+      </article>
+      <article className="cv-paper cv-paper-details">
+        <header className="cv-paper-top"><span className="cv-wordmark">SPANEL</span><span>Jan Španěl</span></header>
+        <section className="cv-detail-section"><h2>{copy.experience}</h2><div className="cv-experience">{copy.roles.map(([company, role, description]) => <article key={company}><h3>{company}</h3><p className="cv-role">{role}{company.startsWith("Visual") && <> · {copy.current}</>}</p><p>{description}</p></article>)}</div></section>
+        <section className="cv-detail-section cv-education"><h2>{copy.education}</h2><div><h3>{copy.school}</h3><p>{copy.schoolCopy}</p></div></section>
+        <section className="cv-detail-section cv-skills"><h2>{copy.skills}</h2><div className="cv-skill-list">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></section>
+        <div className="cv-paper-foot"><span>Jan Španěl</span><a href="https://janspanel.eu" target="_blank" rel="noreferrer">janspanel.eu</a></div>
+      </article>
+    </div>
     <footer className="site-footer"><div><span className="footer-brand">SPANEL</span><p>{copy.footer}</p></div><div className="footer-contact"><p>{copy.lead}</p><a href="mailto:janspanelwork@gmail.com">janspanelwork@gmail.com</a><a className="footer-phone" href="tel:+420705943493">+420 705 943 493</a></div><a className="footer-cv" href="/cv">{t.cv}</a><p className="footer-copy">© 2026 SPANEL</p></footer>
   </main>;
 }

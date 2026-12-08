@@ -4,6 +4,7 @@ import { App } from "./App.jsx";
 import "./styles.css";
 import "./home-editorial.css";
 import "./subpages-editorial.css";
+import "./cv.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>

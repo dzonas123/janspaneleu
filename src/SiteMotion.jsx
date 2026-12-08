@@ -213,7 +213,7 @@ export function SiteMotion() {
     if (subpage) {
       subpageMotion.add("(prefers-reduced-motion: no-preference)", () => {
         const cardCleanups = [];
-        const hero = subpage.querySelector(".development-hero, .courses-hero, .graphic-hero, .products-hero, .all-projects, .case-hero, .cv-sheet");
+        const hero = subpage.querySelector(".development-hero, .courses-hero, .graphic-hero, .products-hero, .all-projects, .case-hero, .cv-toolbar");
         const title = hero?.querySelector("h1");
         const lead = hero?.querySelector(".development-lead, .courses-lead, .graphic-hero-copy > p, .products-hero > p, .case-title > p");
         const frames = hero?.querySelectorAll(".editorial-frame");
