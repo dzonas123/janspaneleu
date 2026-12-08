@@ -10,7 +10,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 The current homepage reference is williamle.design. The owner wants a similar clean dark portfolio structure: a quiet centered introduction, a personal work scene assembled from this project's own images, compact top navigation, and large separated project cards. Keep the original homepage content and sections, including all projects, services, reasons, and partner logos in a ticker within the hero. Use a well established motion library for refined, varied scroll animation and microinteractions, with a contextual cursor; respect reduced motion and mobile input. Avoid pinned process scenes, bright accent bands, decorative progress indicators, and visually crowded effects. Preview and refine changes on localhost together before pushing them to GitHub.
 
-Latest feedback: remove small editorial labels and decorative numbering throughout the homepage. The final gallery should show larger images, move only through arrows, hide its scrollbar, and animate each change. Keep the contact ending typographic and clean.
+Latest feedback: remove small editorial labels and decorative numbering throughout the homepage. The final gallery should show larger images, move only through arrows, hide its scrollbar, and animate each change. Align its left edge with the heading and let the images extend to the right edge of the viewport. Keep the contact ending typographic and clean.
 
 Latest motion feedback: remove the "Explore work" control from the hero and make scroll animation more expressive using GSAP while keeping the clean visual direction. Use image reveals, staggered typography, and restrained depth effects; keep reduced-motion support.
 
